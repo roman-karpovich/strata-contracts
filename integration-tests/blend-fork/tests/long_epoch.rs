@@ -1,24 +1,27 @@
 //! A one-year Strata epoch through the Blend adapter, on captured testnet state.
+//! After a liquidity shortfall (risk B2), retry settlement and check that both
+//! claims add up to the redeemed value (waterfall invariant 1).
 
 use kanatoko::soroban_env_host::{
     storage::AccessType,
     xdr::{Hash, LedgerKey, LedgerKeyContractCode},
 };
-use kanatoko::soroban_sdk::testutils::storage::Persistent as _;
-use kanatoko::soroban_sdk::testutils::Ledger as _;
-use kanatoko::soroban_sdk::token::TokenClient;
-use kanatoko::soroban_sdk::{vec, Address, BytesN, Env, InvokeError, Symbol};
+use kanatoko::soroban_sdk::{
+    testutils::{storage::Persistent as _, Ledger as _},
+    token::TokenClient,
+    vec, Address, BytesN, Env, InvokeError, Symbol,
+};
 use kanatoko::{testnet, ScenarioFork};
 use std::rc::Rc;
 
 mod adapter {
     use kanatoko::soroban_sdk;
-    soroban_sdk::contractimport!(file = "wasm/strata_blend_adapter.wasm",);
+    soroban_sdk::contractimport!(file = "wasm/strata_blend_adapter.wasm");
 }
 
 mod manager {
     use kanatoko::soroban_sdk;
-    soroban_sdk::contractimport!(file = "wasm/strata_epoch_manager.wasm",);
+    soroban_sdk::contractimport!(file = "wasm/strata_epoch_manager.wasm");
 }
 
 const BUNDLE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/fixtures/testnet-blend.json");

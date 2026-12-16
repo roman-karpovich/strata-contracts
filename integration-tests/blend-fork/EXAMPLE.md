@@ -10,7 +10,7 @@ This is a regression test for the liquidity risk described in #37. [Kanatoko](ht
 
 The shortfall is specific to this frozen pool and these time advances. The test funds accounts locally and mocks authorization. It checks TTL renewal before expiry.
 
-[Read the Rust assertions](tests/long_epoch.rs#L43).
+[Read the Rust assertions](tests/long_epoch.rs#L46).
 
 ## Reproduce locally
 
